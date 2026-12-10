@@ -1,0 +1,65 @@
+{
+  "name": "clipdock",
+  "productName": "Clipdock",
+  "version": "1.1.0",
+  "description": "A fast, modern desktop downloader for videos and audio, powered by yt-dlp and FFmpeg.",
+  "author": { "name": "Iran SEO Team", "url": "https://seoirani.ir" },
+  "homepage": "https://seoirani.ir",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n ui,main,app \"vite\" \"tsc -p tsconfig.electron.json -w --preserveWatchOutput\" \"wait-on tcp:127.0.0.1:5173 dist-electron/electron/main.js && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "fetch-binaries": "node scripts/fetch-binaries.mjs",
+    "start": "npm run build && electron .",
+    "dist": "npm run fetch-binaries && npm run build && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "adm-zip": "^0.5.16",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.460.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "ir.seoirani.clipdock",
+    "productName": "Clipdock",
+    "copyright": "Copyright © Iran SEO Team",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "dist-electron/**/*", "package.json"],
+    "extraResources": [
+      { "from": "resources/bin", "to": "bin", "filter": ["*.exe"] }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Clipdock",
+      "artifactName": "Clipdock-Setup-${version}.exe"
+    }
+  }
+}

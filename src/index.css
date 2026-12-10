@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #0A0D1A;
+  color: #E7E9F5;
+  font-family: "Manrope Variable", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+input, textarea { user-select: text; }
+
+/* Atmosphere: two soft dusk-colored glows behind everything */
+.backdrop {
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(124,108,255,.22), transparent 60%),
+    radial-gradient(700px 480px at -5% 105%, rgba(255,95,162,.14), transparent 60%),
+    #0A0D1A;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.045] backdrop-blur-xl;
+    box-shadow: 0 10px 40px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+           transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dusk-violet/70
+           disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn text-white;
+    background-image: linear-gradient(135deg, #7C6CFF 0%, #FF5FA2 100%);
+    box-shadow: 0 8px 24px -8px rgba(255,95,162,.55);
+  }
+  .btn-primary:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary:not(:disabled):active { transform: translateY(0); }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.09]; }
+  .btn-danger { @apply btn border border-rose-400/25 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20; }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/70 px-4 py-3 text-sm text-slate-100
+           placeholder:text-slate-500 transition focus:border-dusk-violet/70 focus:outline-none
+           focus:ring-4 focus:ring-dusk-violet/15;
+  }
+}
+
+.drag { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.2); background-clip: content-box; border: 2px solid transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
